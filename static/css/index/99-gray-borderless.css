@@ -1,0 +1,2078 @@
+/* ==========================================================================
+   KALAN Neo-Minimalist Acid-Lime & Pure-White Bento UI Theme
+   - Whisper-gray outer canvas (#F4F5F7) with floating pure-white rounded-22px cards
+   - Zero heavy border clutter; clean tonal separation + soft ambient depth
+   - Signature Acid Lime (#B4FF39 / #EEFCD9) marker accents & Obsidian (#141518) CTAs
+   - Selected highlight state with crisp #141518 active outline & acid-lime surface
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    border-color: transparent !important;
+}
+
+/* ==================== Top Navbar ==================== */
+.navbar {
+    height: 64px !important;
+    background-color: var(--skin-app-bg) !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 20px !important;
+    gap: 16px;
+}
+
+.navbar-brand {
+    gap: 10px !important;
+    color: var(--skin-text) !important;
+}
+
+.navbar-brand svg {
+    width: 34px !important;
+    height: 34px !important;
+    padding: 7px !important;
+    border-radius: 11px !important;
+    background: linear-gradient(135deg, #c6ff5e 0%, #a3f72b 100%) !important;
+    color: #141518 !important;
+    flex-shrink: 0;
+}
+
+.navbar-brand-title {
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.025em !important;
+    color: var(--skin-text) !important;
+    background: linear-gradient(180deg, transparent 66%, var(--skin-lime-soft) 66%) !important;
+    padding: 0 3px;
+}
+
+.app-version-chip {
+    border: none !important;
+    background-color: #141518 !important;
+    color: #ffffff !important;
+    border-radius: 999px !important;
+    padding: 2px 10px !important;
+    min-height: 24px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em;
+    box-shadow: none !important;
+}
+
+.app-version-chip__label {
+    color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.app-version-chip__value {
+    color: #b4ff39 !important;
+    font-weight: 700 !important;
+}
+
+.app-version-chip:hover,
+.app-version.is-open .app-version-chip {
+    background-color: #262930 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px var(--skin-shadow-float) !important;
+}
+
+.current-account {
+    background-color: var(--skin-surface) !important;
+    color: var(--skin-text-muted) !important;
+    border-radius: 999px !important;
+    padding: 6px 14px !important;
+    font-size: 13px !important;
+    box-shadow: 0 2px 10px var(--skin-shadow) !important;
+}
+
+.current-account strong {
+    color: var(--skin-text) !important;
+    font-weight: 700 !important;
+}
+
+.navbar-actions-menu {
+    gap: 8px !important;
+}
+
+.navbar-btn {
+    height: 36px !important;
+    padding: 0 14px !important;
+    border-radius: 12px !important;
+    background-color: var(--skin-surface) !important;
+    color: var(--skin-text) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    border: none !important;
+    box-shadow: 0 2px 8px var(--skin-shadow) !important;
+}
+
+.navbar-btn:hover {
+    background-color: var(--skin-lime-soft) !important;
+    color: #141518 !important;
+}
+
+.navbar-icon-btn {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 12px !important;
+    background-color: var(--skin-surface) !important;
+    color: var(--skin-text) !important;
+    border: none !important;
+    box-shadow: 0 2px 8px var(--skin-shadow) !important;
+}
+
+.navbar-icon-btn:hover {
+    background-color: var(--skin-lime-soft) !important;
+    color: #141518 !important;
+}
+
+/* Dropdowns & Popovers */
+.app-version-popover,
+.navbar-dropdown-menu,
+.dropdown-menu,
+.account-action-menu,
+.tag-filter-dropdown,
+.settings-dropdown-menu {
+    border: none !important;
+    background-color: var(--skin-surface) !important;
+    border-radius: 18px !important;
+    padding: 8px !important;
+    box-shadow: 0 16px 40px var(--skin-shadow-float) !important;
+}
+
+.dropdown-item {
+    border-radius: 11px !important;
+    padding: 9px 12px !important;
+    font-weight: 500 !important;
+    color: var(--skin-text) !important;
+}
+
+.dropdown-item:hover {
+    background-color: var(--skin-lime-soft) !important;
+    color: #141518 !important;
+}
+
+/* ==================== Main Bento Workspace ==================== */
+.main-container {
+    margin-top: 64px !important;
+    height: calc(100vh - 64px) !important;
+    background-color: var(--skin-app-bg) !important;
+    padding: 4px 16px 16px !important;
+    gap: 14px !important;
+}
+
+.content-area {
+    background-color: transparent !important;
+    gap: 14px !important;
+    display: flex !important;
+    min-width: 0;
+}
+
+/* Four Unified Pure-White Floating Bento Panels */
+.group-panel,
+.account-panel,
+.email-list-panel,
+.email-detail-panel,
+.forwarding-management-view,
+.refresh-strategy-view {
+    background-color: var(--skin-surface) !important;
+    border: none !important;
+    border-radius: 22px !important;
+    box-shadow: 0 4px 20px var(--skin-shadow) !important;
+    overflow: hidden;
+}
+
+.group-panel {
+    width: 224px !important;
+}
+
+.account-panel {
+    width: 340px;
+}
+
+.email-list-panel {
+    border-right: none !important;
+}
+
+/* Seamless Panel Headers with Signature Pastel-Lime Top Wash */
+.panel-header,
+.account-panel-header,
+.email-list-header {
+    background: linear-gradient(180deg, var(--skin-lime-wash) 0%, var(--skin-surface) 100%) !important;
+    border: none !important;
+    padding: 16px 18px 12px !important;
+    height: auto !important;
+    min-height: 58px !important;
+}
+
+.panel-title,
+.account-panel-title,
+.email-list-header h2 {
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--skin-text) !important;
+}
+
+.panel-title,
+.email-list-header h2 {
+    display: inline-block;
+    background: linear-gradient(180deg, transparent 65%, var(--skin-lime) 65%) !important;
+    padding: 0 3px;
+    border-radius: 2px;
+}
+
+.email-list-hint {
+    color: var(--skin-text-soft) !important;
+    font-size: 12px !important;
+    margin-top: 2px;
+}
+
+/* Panel Header Action Buttons */
+.account-panel-header-actions {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    gap: 6px !important;
+}
+
+.panel-action-btn,
+.refresh-btn {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 10px !important;
+    background-color: var(--skin-surface-soft) !important;
+    color: var(--skin-text) !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.panel-action-btn:hover,
+.refresh-btn:hover {
+    background-color: var(--skin-lime-soft) !important;
+    color: #141518 !important;
+    transform: translateY(-1px);
+}
+
+.panel-action-btn-accent {
+    background-color: var(--skin-lime-soft) !important;
+    color: var(--skin-lime-ink) !important;
+}
+
+.panel-action-btn-accent:hover {
+    background-color: var(--skin-lime) !important;
+    color: #141518 !important;
+}
+
+.panel-action-btn-primary,
+.compose-mail-btn {
+    background-color: #141518 !important;
+    color: #b4ff39 !important;
+    border-radius: 11px !important;
+    font-weight: 700 !important;
+}
+
+.panel-action-btn-primary:hover,
+.compose-mail-btn:hover {
+    background-color: #262930 !important;
+    color: #c8ff66 !important;
+}
+
+/* ==================== Group List (Left Rail) ==================== */
+.group-list {
+    padding: 6px 12px 16px !important;
+    background-color: var(--skin-surface) !important;
+    display: flex;
+    flex-direction: column;
+    gap: 6px !important;
+}
+
+.group-item {
+    border: 2px solid transparent !important;
+    border-radius: 14px !important;
+    background-color: var(--skin-surface-muted) !important;
+    margin: 0 !important;
+    padding: 11px 13px !important;
+    color: var(--skin-text) !important;
+    font-weight: 600 !important;
+    transition: background-color 0.16s ease, transform 0.14s ease, border-color 0.16s ease !important;
+}
+
+.group-item:hover {
+    background-color: var(--skin-lime-soft) !important;
+    color: #141518 !important;
+}
+
+.group-item.active {
+    background: linear-gradient(135deg, #c1ff4d 0%, #a5f62b 100%) !important;
+    border: 2px solid #141518 !important;
+    color: #141518 !important;
+    font-weight: 800 !important;
+    box-shadow: 0 6px 16px rgba(165, 246, 43, 0.25) !important;
+}
+
+.group-item .group-count {
+    border: none !important;
+    background-color: var(--skin-surface) !important;
+    color: var(--skin-text-muted) !important;
+    border-radius: 999px !important;
+    min-width: 24px;
+    padding: 2px 8px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+}
+
+.group-item.active .group-count {
+    background-color: #141518 !important;
+    color: #b4ff39 !important;
+}
+
+/* ==================== Account Panel & Seamless Toolbar ==================== */
+.account-toolbar {
+    background-color: var(--skin-surface) !important;
+    border: none !important;
+    padding: 4px 16px 14px !important;
+    gap: 10px !important;
+}
+
+.search-container {
+    background-color: var(--skin-surface-soft) !important;
+    border: 2px solid transparent !important;
+    border-radius: 14px !important;
+    padding: 2px 4px !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+.search-container:focus-within {
+    background-color: var(--skin-surface) !important;
+    border: 2px solid #141518 !important;
+}
+
+.search-input,
+#globalSearch {
+    background-color: transparent !important;
+    border: none !important;
+    color: var(--skin-text) !important;
+    font-size: 13px !important;
+    padding: 9px 10px !important;
+    box-shadow: none !important;
+}
+
+.search-input:focus,
+#globalSearch:focus {
+    box-shadow: none !important;
+    background-color: transparent !important;
+}
+
+.search-scope-select,
+.account-page-size-select,
+.tag-filter-trigger,
+#tagFilterContainer select,
+#tagFilterContainer button {
+    background-color: var(--skin-surface-soft) !important;
+    color: var(--skin-text) !important;
+    border: none !important;
+    border-radius: 11px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    padding: 6px 10px !important;
+    box-shadow: none !important;
+}
+
+.toolbar-label {
+    color: var(--skin-text-soft) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+/* Filter Chips (Provider & Sort & Folder Tabs) */
+.toolbar-chip-group {
+    gap: 6px !important;
+}
+
+.provider-filter-btn,
+.sort-btn {
+    border: none !important;
+    border-radius: 999px !important;
+    background-color: var(--skin-surface-soft) !important;
+    color: var(--skin-text-muted) !important;
+    padding: 5px 12px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+.provider-filter-btn:hover,
+.sort-btn:hover {
+    background-color: var(--skin-lime-soft) !important;
+    color: #141518 !important;
+}
+
+.provider-filter-btn.active,
+.sort-btn.active {
+    background-color: #141518 !important;
+    color: #b4ff39 !important;
+    font-weight: 700 !important;
+}
+
+/* Unified White Account List (No Patchy Gray Split!) */
+.account-list,
+.temp-email-list {
+    background-color: var(--skin-surface) !important;
+    border: none !important;
+    padding: 4px 12px 16px !important;
+}
+
+.account-item,
+.temp-email-item {
+    border: 2px solid transparent !important;
+    border-radius: 16px !important;
+    background-color: var(--skin-surface-muted) !important;
+    margin-bottom: 8px !important;
+    padding: 12px 14px !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease !important;
+}
+
+.account-item:hover,
+.temp-email-item:hover {
+    background-color: var(--skin-lime-wash) !important;
+}
+
+.account-item.active,
+.temp-email-item.active {
+    background-color: var(--skin-lime-soft) !important;
+    border: 2px solid #141518 !important;
+    box-shadow: 0 6px 16px rgba(20, 21, 24, 0.06) !important;
+}
+
+/* ==================== Email List & Detail Panels ==================== */
+.folder-tabs {
+    background-color: var(--skin-surface-soft) !important;
+    border: none !important;
+    border-radius: 14px !important;
+    padding: 4px !important;
+    gap: 4px !important;
+    margin-top: 10px !important;
+}
+
+.folder-tab {
+    border: none !important;
+    border-radius: 10px !important;
+    background-color: transparent !important;
+    color: var(--skin-text-muted) !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    padding: 7px 10px !important;
+}
+
+.folder-tab:hover {
+    background-color: var(--skin-lime-soft) !important;
+    color: #141518 !important;
+}
+
+.folder-tab.active {
+    background-color: #141518 !important;
+    color: #b4ff39 !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+}
+
+.email-list {
+    background-color: var(--skin-surface) !important;
+    border: none !important;
+    padding: 6px 12px 16px !important;
+}
+
+.email-item {
+    border: 2px solid transparent !important;
+    border-radius: 16px !important;
+    background-color: var(--skin-surface-muted) !important;
+    margin-bottom: 8px !important;
+    padding: 13px 15px !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+.email-item:hover {
+    background-color: var(--skin-lime-wash) !important;
+}
+
+.email-item.active,
+.email-item.selected {
+    background-color: var(--skin-lime-soft) !important;
+    border: 2px solid #141518 !important;
+}
+
+.email-detail-toolbar {
+    background: linear-gradient(180deg, var(--skin-lime-wash) 0%, var(--skin-surface) 100%) !important;
+    border: none !important;
+    padding: 12px 18px !important;
+    gap: 8px !important;
+}
+
+.email-detail-action-btn,
+.toggle-list-btn,
+.email-trust-toggle {
+    background-color: var(--skin-surface-soft) !important;
+    color: var(--skin-text) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 6px 11px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+.email-detail-action-btn:hover,
+.toggle-list-btn:hover {
+    background-color: var(--skin-lime-soft) !important;
+    color: #141518 !important;
+}
+
+.email-detail-action-btn--delete {
+    background-color: var(--skin-danger-soft) !important;
+    color: var(--skin-danger) !important;
+}
+
+#emailDetail {
+    background-color: var(--skin-surface) !important;
+}
+
+.email-meta-bar,
+.email-detail-meta,
+.email-attachments-bar,
+.verification-code-banner {
+    background-color: var(--skin-lime-wash) !important;
+    border: none !important;
+    border-radius: 16px !important;
+    padding: 14px 16px !important;
+}
+
+/* ==================== Empty States (Signature Soft Lime Medallion) ==================== */
+.empty-state {
+    background-color: transparent !important;
+    border: none !important;
+    padding: 40px 24px !important;
+}
+
+.empty-state-icon {
+    width: 68px !important;
+    height: 68px !important;
+    margin: 0 auto 16px !important;
+    border-radius: 22px !important;
+    background: linear-gradient(135deg, var(--skin-lime-soft) 0%, var(--skin-lime-wash) 100%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 30px !important;
+    opacity: 1 !important;
+}
+
+.empty-state-text {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: var(--skin-text-muted) !important;
+}
+
+.empty-state-refresh-btn {
+    margin-top: 14px !important;
+    background-color: #141518 !important;
+    color: #b4ff39 !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 9px 18px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 6px 16px rgba(20, 21, 24, 0.14) !important;
+}
+
+.empty-state-refresh-btn:hover {
+    background-color: #262930 !important;
+    color: #c8ff66 !important;
+    transform: translateY(-1px);
+}
+
+/* ==================== Forms, Buttons & Modals ==================== */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="url"],
+input[type="search"],
+select,
+textarea,
+.form-input,
+.form-control,
+.form-select {
+    border: 2px solid transparent !important;
+    background-color: var(--skin-surface-soft) !important;
+    color: var(--skin-text) !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="url"]:focus,
+input[type="search"]:focus,
+select:focus,
+textarea:focus,
+.form-input:focus,
+.form-control:focus,
+.form-select:focus {
+    outline: none !important;
+    background-color: var(--skin-surface) !important;
+    border: 2px solid #141518 !important;
+}
+
+.btn {
+    border: none !important;
+    border-radius: 13px !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, transform 0.12s ease !important;
+}
+
+.btn-primary {
+    background-color: #141518 !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover {
+    background-color: #262930 !important;
+    color: #b4ff39 !important;
+}
+
+.btn-secondary,
+.btn-default,
+.btn-outline {
+    background-color: var(--skin-surface-soft) !important;
+    color: var(--skin-text) !important;
+}
+
+.btn-secondary:hover,
+.btn-default:hover,
+.btn-outline:hover {
+    background-color: var(--skin-lime-soft) !important;
+    color: #141518 !important;
+}
+
+.btn-danger {
+    background-color: var(--skin-danger) !important;
+    color: #ffffff !important;
+}
+
+/* Modals with Signature Pastel-Lime Top Gradient Sheet Header */
+.modal-overlay,
+.fullscreen-email-modal {
+    background-color: var(--skin-overlay) !important;
+    backdrop-filter: blur(6px);
+}
+
+.modal-content,
+.modal-dialog,
+.modal-box,
+.dialog-content {
+    border: none !important;
+    background-color: var(--skin-surface) !important;
+    border-radius: 24px !important;
+    overflow: hidden;
+    box-shadow: 0 24px 60px var(--skin-shadow-float) !important;
+}
+
+.modal-header,
+.fullscreen-email-header,
+.raw-email-header {
+    background: linear-gradient(180deg, var(--skin-lime-soft) 0%, var(--skin-surface) 100%) !important;
+    border: none !important;
+    padding: 20px 24px 14px !important;
+}
+
+.modal-footer {
+    border: none !important;
+    background-color: var(--skin-surface) !important;
+    padding: 14px 24px 20px !important;
+}
+
+.modal-close,
+.close-btn,
+.fullscreen-close-btn {
+    border-radius: 999px !important;
+    background-color: var(--skin-surface-soft) !important;
+    color: var(--skin-text) !important;
+    border: none !important;
+}
+
+.modal-close:hover,
+.close-btn:hover,
+.fullscreen-close-btn:hover {
+    background-color: #141518 !important;
+    color: #b4ff39 !important;
+}
+
+/* Inner Cards inside Modals & Feature Consoles */
+.card,
+.settings-section,
+.settings-card,
+.stat-card,
+.skin-card,
+.share-card,
+.project-card,
+.forwarding-card,
+.strategy-card,
+.info-box,
+.notice-box,
+.oauth-step,
+.refresh-stat-card {
+    border: none !important;
+    background-color: var(--skin-surface-muted) !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+}
+
+/* Batch Action Bar */
+.batch-action-bar {
+    background-color: var(--skin-lime-wash) !important;
+    border: none !important;
+    border-radius: 16px !important;
+    margin: 8px 12px 12px !important;
+    padding: 10px 12px !important;
+}
+
+.batch-btn {
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+.batch-btn-primary {
+    background-color: #141518 !important;
+    color: #b4ff39 !important;
+}
+
+.batch-btn-secondary,
+.batch-btn-neutral,
+.batch-btn-accent,
+.batch-btn-info {
+    background-color: var(--skin-surface) !important;
+    color: var(--skin-text) !important;
+}
+
+.batch-btn-danger {
+    background-color: var(--skin-danger) !important;
+    color: #ffffff !important;
+}
+
+/* Tables */
+table,
+thead,
+tbody,
+tr,
+th,
+td {
+    border: none !important;
+}
+
+thead th {
+    background-color: var(--skin-surface-muted) !important;
+    color: var(--skin-text-muted) !important;
+    font-weight: 700 !important;
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--skin-surface-muted) !important;
+}
+
+tbody tr:hover {
+    background-color: var(--skin-lime-wash) !important;
+}
+
+/* Toast */
+.toast {
+    border: none !important;
+    background-color: #141518 !important;
+    color: #b4ff39 !important;
+    border-radius: 14px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 14px 32px rgba(20, 21, 24, 0.24) !important;
+}
+
+/* Subtle Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d9dde4;
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #b5bcc8;
+}
+
+/* Mobile Layout */
+@media (max-width: 768px) {
+    .main-container {
+        padding: 8px !important;
+        gap: 10px !important;
+    }
+
+    .mobile-quickbar {
+        background-color: transparent !important;
+        border: none !important;
+        gap: 8px !important;
+    }
+
+    .mobile-quickbar-btn {
+        background-color: var(--skin-surface) !important;
+        border: 2px solid transparent !important;
+        border-radius: 16px !important;
+        box-shadow: 0 2px 10px var(--skin-shadow) !important;
+    }
+
+    .mobile-quickbar-btn.is-active {
+        background-color: var(--skin-lime-soft) !important;
+        border: 2px solid #141518 !important;
+    }
+}
+
+/* ==================== Left Feature Side Menu & Postiz Container ==================== */
+.app-shell-body {
+    display: flex;
+    width: 100%;
+    margin-top: 64px !important;
+    height: calc(100vh - 64px) !important;
+    min-height: 0;
+    overflow: hidden;
+    background-color: var(--skin-app-bg);
+}
+
+.app-side-menu {
+    width: 82px;
+    flex-shrink: 0;
+    margin: 4px 0 16px 16px;
+    padding: 12px 8px;
+    border-radius: 22px;
+    background-color: var(--skin-surface);
+    box-shadow: 0 4px 20px var(--skin-shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 20;
+}
+
+.app-side-menu-item {
+    width: 64px;
+    min-height: 60px;
+    padding: 8px 4px;
+    border-radius: 16px !important;
+    border: 2px solid transparent !important;
+    background-color: transparent !important;
+    color: var(--skin-text-muted) !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease, border-color 0.16s ease;
+}
+
+.app-side-menu-item:hover {
+    background-color: var(--skin-surface-soft) !important;
+    color: var(--skin-text) !important;
+    transform: translateY(-1px);
+}
+
+.app-side-menu-item.is-active {
+    background-color: var(--skin-lime-soft) !important;
+    border: 2px solid #141518 !important;
+    color: #141518 !important;
+}
+
+.app-side-menu-icon {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.app-side-menu-icon svg {
+    width: 24px !important;
+    height: 24px !important;
+    display: block;
+}
+
+.app-side-menu-label {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.app-shell-stage {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+}
+
+.app-shell-stage > .main-container {
+    flex: 1;
+    min-width: 0;
+    margin-top: 0 !important;
+    height: 100% !important;
+    padding: 4px 16px 16px 14px !important;
+}
+
+.main-container.is-feature-hidden {
+    display: none !important;
+}
+
+.postiz-page-container,
+.vault-page-container,
+.bots-page-container {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    padding: 4px 16px 16px 14px;
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+}
+
+.postiz-page-container[hidden],
+.vault-page-container[hidden],
+.bots-page-container[hidden] {
+    display: none !important;
+}
+
+.postiz-app-frame,
+.vault-app-frame,
+.bots-app-frame {
+    width: 100%;
+    height: 100%;
+    border: none !important;
+    border-radius: 20px;
+    background-color: #0e0e0e;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    display: block;
+}
+
+.vault-app-frame,
+.bots-app-frame {
+    background-color: #f0f2f4;
+    box-shadow: none;
+}
+
+/* Hide Outlook current-email badge when viewing Postiz, Password Vault, or Bots */
+body.is-postiz-view .navbar-center,
+body.is-vault-view .navbar-center,
+body.is-bots-view .navbar-center {
+    visibility: hidden;
+}
+
+/* ==================== Nucleo Glass Monochrome Icon System ==================== */
+.ng-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    line-height: 0;
+}
+
+.ng-slot--brand {
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #c6ff5e 0%, #a3f72b 100%);
+    box-shadow: 0 4px 12px rgba(163, 247, 43, 0.28);
+}
+
+.ng-slot--sm {
+    width: 18px;
+    height: 18px;
+}
+
+.ng-slot--xs {
+    width: 15px;
+    height: 15px;
+}
+
+.ng-icon {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    flex-shrink: 0;
+    transition: transform 0.16s ease;
+}
+
+.navbar-brand .ng-slot--brand svg.ng-icon {
+    width: 24px !important;
+    height: 24px !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+.navbar-icon-btn:hover .ng-icon,
+.panel-action-btn:hover .ng-icon,
+.refresh-btn:hover .ng-icon {
+    transform: scale(1.08);
+}
+
+.ng-inline-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    vertical-align: -2px;
+    margin-left: 3px;
+}
+
+.ng-inline-icon .ng-icon {
+    width: 15px !important;
+    height: 15px !important;
+}
+
+.group-name {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.group-action-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.group-action-btn .ng-icon {
+    width: 15px !important;
+    height: 15px !important;
+}
+
+.empty-state-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.empty-state-icon .ng-icon {
+    width: 36px !important;
+    height: 36px !important;
+}
+
+.empty-state-refresh-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+}
+
+.empty-state-refresh-btn .ng-icon {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+.folder-tab {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+}
+
+.email-detail-action-btn,
+.email-trust-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+}
+
+@media (max-width: 768px) {
+    .app-shell-body {
+        flex-direction: column;
+        margin-top: 56px !important;
+        height: calc(100vh - 56px) !important;
+    }
+
+    .app-side-menu {
+        width: auto;
+        margin: 6px 8px 0;
+        padding: 6px 8px;
+        flex-direction: row;
+        justify-content: flex-start;
+        border-radius: 16px;
+    }
+
+    .app-side-menu-item {
+        width: auto;
+        min-height: 38px;
+        padding: 6px 12px;
+        flex-direction: row;
+        gap: 6px;
+        border-radius: 12px !important;
+    }
+
+    .app-shell-stage > .main-container,
+    .postiz-page-container,
+    .vault-page-container,
+    .bots-page-container {
+        padding: 8px !important;
+    }
+}
+
+
+/* ==========================================================================
+   Unified Light Viewport-Fit Layout & Tightened Border-Radius System
+   - Locks entire app cleanly inside 100vw x 100vh with zero page overflow
+   - Uniformly scales down all radii: Panels 10px, Cards/Items 8px, Controls 6px
+   ========================================================================== */
+html,
+body {
+    width: 100% !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+}
+
+.navbar {
+    height: 54px !important;
+    padding: 0 14px !important;
+    gap: 12px !important;
+}
+
+.app-shell-body {
+    margin-top: 54px !important;
+    height: calc(100vh - 54px) !important;
+    width: 100% !important;
+    overflow: hidden !important;
+}
+
+.app-side-menu {
+    width: 72px !important;
+    margin: 4px 0 10px 10px !important;
+    padding: 8px 6px !important;
+    border-radius: 10px !important;
+    gap: 8px !important;
+}
+
+.app-side-menu-item {
+    width: 58px !important;
+    min-height: 54px !important;
+    padding: 6px 4px !important;
+    border-radius: 8px !important;
+}
+
+.app-shell-stage > .main-container {
+    margin-top: 0 !important;
+    height: 100% !important;
+    width: 100% !important;
+    padding: 4px 10px 10px 10px !important;
+    gap: 10px !important;
+    overflow: hidden !important;
+}
+
+.group-panel {
+    width: 196px !important;
+    flex: 0 0 196px !important;
+    min-width: 0 !important;
+}
+
+.account-panel {
+    width: 288px !important;
+    flex: 0 0 288px !important;
+    min-width: 0 !important;
+}
+
+.content-area {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    gap: 10px !important;
+    overflow: hidden !important;
+}
+
+.email-list-panel {
+    flex: 0 0 300px !important;
+    width: 300px !important;
+    min-width: 220px !important;
+    max-width: 42% !important;
+    height: 100% !important;
+}
+
+.email-detail-panel {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+}
+
+.postiz-page-container,
+.vault-page-container,
+.bots-page-container {
+    padding: 4px 10px 10px 10px !important;
+}
+
+.postiz-app-frame,
+.vault-app-frame,
+.bots-app-frame {
+    border-radius: 10px !important;
+    background-color: #f0f2f4 !important;
+}
+
+/* Tightened Outer Panels & Modals (10px - 12px) */
+.group-panel,
+.account-panel,
+.email-list-panel,
+.email-detail-panel,
+.forwarding-management-view,
+.refresh-strategy-view {
+    border-radius: 10px !important;
+}
+
+.modal-content,
+.modal-dialog,
+.modal-box,
+.dialog-content {
+    border-radius: 12px !important;
+}
+
+/* Tightened Cards, Items, Dropdowns & Medallions (8px) */
+.group-item,
+.account-item,
+.temp-email-item,
+.email-item,
+.app-version-popover,
+.navbar-dropdown-menu,
+.dropdown-menu,
+.account-action-menu,
+.tag-filter-dropdown,
+.settings-dropdown-menu,
+.card,
+.settings-section,
+.settings-card,
+.stat-card,
+.skin-card,
+.share-card,
+.project-card,
+.forwarding-card,
+.strategy-card,
+.info-box,
+.notice-box,
+.oauth-step,
+.refresh-stat-card,
+.email-meta-bar,
+.email-detail-meta,
+.email-attachments-bar,
+.verification-code-banner,
+.batch-action-bar,
+.empty-state-icon,
+.toast,
+.ng-slot--brand {
+    border-radius: 8px !important;
+}
+
+/* Tightened Buttons, Inputs, Tabs, Chips & Badges (6px) */
+.navbar-brand svg,
+.navbar-btn,
+.navbar-icon-btn,
+.app-version-chip,
+.current-account,
+.dropdown-item,
+.panel-action-btn,
+.panel-action-btn-primary,
+.compose-mail-btn,
+.refresh-btn,
+.search-container,
+.search-scope-select,
+.account-page-size-select,
+.tag-filter-trigger,
+#tagFilterContainer select,
+#tagFilterContainer button,
+.provider-filter-btn,
+.sort-btn,
+.folder-tabs,
+.folder-tab,
+.email-detail-action-btn,
+.toggle-list-btn,
+.email-trust-toggle,
+.empty-state-refresh-btn,
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="url"],
+input[type="search"],
+select,
+textarea,
+.form-input,
+.form-control,
+.form-select,
+.btn,
+.batch-btn,
+.modal-close,
+.close-btn,
+.fullscreen-close-btn,
+.group-item .group-count,
+.mobile-quickbar-btn {
+    border-radius: 6px !important;
+}
+
+/* Slightly tighter panel header padding so vertical space is maximized */
+.panel-header,
+.account-panel-header,
+.email-list-header {
+    padding: 12px 14px 10px !important;
+    min-height: 48px !important;
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+    z-index: 5 !important;
+}
+
+.account-toolbar,
+.email-detail-toolbar {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+    z-index: 4 !important;
+}
+
+.account-toolbar {
+    padding: 4px 12px 10px !important;
+    gap: 8px !important;
+}
+
+.group-list {
+    padding: 4px 10px 12px !important;
+}
+
+.group-item {
+    padding: 9px 11px !important;
+}
+
+.account-list,
+.temp-email-list,
+.email-list {
+    padding: 4px 10px 12px !important;
+}
+
+.empty-state-icon {
+    width: 56px !important;
+    height: 56px !important;
+}
+
+@media (max-width: 1180px) {
+    .group-panel {
+        width: 176px !important;
+        flex: 0 0 176px !important;
+    }
+
+    .account-panel {
+        width: 256px !important;
+        flex: 0 0 256px !important;
+    }
+
+    .email-list-panel {
+        flex: 0 0 250px !important;
+        width: 250px !important;
+        min-width: 190px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .app-shell-body {
+        margin-top: 54px !important;
+        height: calc(100vh - 54px) !important;
+    }
+
+    .app-side-menu {
+        width: auto !important;
+        margin: 6px 8px 0 !important;
+        border-radius: 8px !important;
+    }
+
+    .app-side-menu-item {
+        width: auto !important;
+        min-height: 36px !important;
+        border-radius: 6px !important;
+    }
+}
+
+/* ==========================================================================
+   Global Zero-Border-Color Override
+   - Cancels all visible border colors across every panel, menu, card, input & modal
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    border-color: transparent !important;
+}
+
+.app-side-menu,
+.app-side-menu-item,
+.app-side-menu-item.is-active,
+.app-side-menu-item:hover,
+.group-item,
+.group-item.active,
+.account-item,
+.account-item.active,
+.temp-email-item,
+.temp-email-item.active,
+.email-item,
+.email-item.active,
+.email-item.selected,
+.search-container,
+.search-container:focus-within,
+input,
+select,
+textarea,
+input:focus,
+select:focus,
+textarea:focus,
+button,
+.btn,
+.panel-action-btn,
+.navbar-btn,
+.navbar-icon-btn,
+.modal-content,
+.modal-header,
+.modal-footer,
+.dropdown-menu,
+.navbar-dropdown-menu,
+.tag-filter-dropdown,
+.account-action-menu,
+.settings-dropdown-menu,
+.app-version-popover,
+.card,
+.postiz-app-frame {
+    border: none !important;
+    border-color: transparent !important;
+    outline: none !important;
+}
+
+.search-container:focus-within,
+input:focus,
+select:focus,
+textarea:focus {
+    background-color: #eef3f7 !important;
+    box-shadow: none !important;
+}
+
+/* Hide account panel search, sort, tag filter, and page-size toolbar */
+.account-toolbar,
+#accountManualSortHelp {
+    display: none !important;
+}
+
+/* ==========================================================================
+   Modal & Panel Vertical Scrolling Fix
+   - Prevents modal-body content (e.g. color swatches, forms) from clipping
+   - Keeps modal header/footer pinned while modal-body scrolls smoothly
+   ========================================================================== */
+.modal {
+    padding: 16px !important;
+    overflow: hidden !important;
+}
+
+.modal-content,
+.modal-dialog,
+.modal-box,
+.dialog-content {
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: calc(100vh - 32px) !important;
+    overflow: hidden !important;
+}
+
+.modal-content > form,
+.modal-dialog > form {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+.modal-content > .modal-header,
+.modal-content > .modal-footer,
+.modal-content > form > .modal-header,
+.modal-content > form > .modal-footer,
+.modal-dialog > .modal-header,
+.modal-dialog > .modal-footer,
+.modal-dialog > form > .modal-header,
+.modal-dialog > form > .modal-footer {
+    flex: 0 0 auto !important;
+    position: relative !important;
+    z-index: 2;
+}
+
+.modal-content > .modal-body,
+.modal-content > form > .modal-body,
+.modal-dialog > .modal-body,
+.modal-dialog > form > .modal-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Ensure all main workspace columns scroll smoothly within 100vh */
+.group-panel,
+.account-panel,
+.email-list-panel,
+.email-detail-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+.group-list,
+.account-list,
+.temp-email-list,
+.email-list,
+#emailDetail {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+.group-list::-webkit-scrollbar,
+.account-list::-webkit-scrollbar,
+.temp-email-list::-webkit-scrollbar,
+.email-list::-webkit-scrollbar,
+#emailDetail::-webkit-scrollbar,
+.app-side-menu::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* Unified vertical scrolling for email detail: header + metadata + body scroll together */
+#emailDetail > .email-detail-header {
+    flex: 0 0 auto !important;
+}
+
+#emailDetail > .email-detail-body {
+    flex: 0 0 auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+#emailDetail > .email-detail-body iframe {
+    min-height: 200px !important;
+    overflow: hidden !important;
+}
+
+/* ==========================================================================
+   Remove Left Selection Vertical Bar & Compact Email List (~1/2 Height)
+   ========================================================================== */
+.group-item,
+.group-item.active,
+.group-item.selected,
+.account-item,
+.account-item.active,
+.account-item.selected,
+.temp-email-item,
+.temp-email-item.active,
+.email-item,
+.email-item:hover,
+.email-item.active,
+.email-item.selected,
+.email-item.newly-synced {
+    box-shadow: none !important;
+    border-left: none !important;
+}
+
+.email-list {
+    padding: 4px 10px 12px !important;
+}
+
+.email-item {
+    margin: 0 0 8px 0 !important;
+    padding: 13px 12px !important;
+    min-height: 108px !important;
+    gap: 10px !important;
+    align-items: start !important;
+}
+
+.email-item:hover {
+    transform: none !important;
+}
+
+.email-checkbox-wrapper {
+    padding-top: 3px !important;
+}
+
+.email-checkbox {
+    width: 15px !important;
+    height: 15px !important;
+}
+
+.email-body {
+    gap: 6px !important;
+}
+
+.email-top-row {
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+.email-top-main {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    overflow: hidden !important;
+}
+
+.email-sender-block {
+    gap: 2px !important;
+}
+
+.email-unread-dot {
+    width: 8px !important;
+    height: 8px !important;
+    margin-top: 0 !important;
+    box-shadow: none !important;
+}
+
+.email-from {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+}
+
+.email-recipient {
+    display: none !important;
+}
+
+.email-folder-badge {
+    min-height: 18px !important;
+    padding: 0 6px !important;
+    font-size: 11px !important;
+    flex-shrink: 0 !important;
+}
+
+.email-attachment-indicator {
+    width: 18px !important;
+    height: 18px !important;
+    font-size: 11px !important;
+}
+
+.email-date {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+}
+
+.email-subject {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    -webkit-line-clamp: 1 !important;
+}
+
+.email-preview {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+    -webkit-line-clamp: 2 !important;
+}
+
+/* ==========================================================================
+   Inline Icon-Only Folder Tabs on Same Row as Compose & Refresh
+   ========================================================================== */
+.email-list-header-top {
+    margin-bottom: 0 !important;
+    gap: 8px !important;
+}
+
+.email-list-header-actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    max-width: 100%;
+}
+
+.email-list-header-actions .compose-mail-btn {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 10px !important;
+    font-size: 12px !important;
+    flex-shrink: 0 !important;
+}
+
+.email-list-header-actions .refresh-btn {
+    width: 34px !important;
+    height: 34px !important;
+    flex-shrink: 0 !important;
+}
+
+.email-list-header-actions .folder-tabs {
+    align-items: center !important;
+    gap: 3px !important;
+    padding: 3px !important;
+    margin: 0 !important;
+    height: 34px !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+}
+
+.email-list-header-actions .folder-tab {
+    width: auto !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    padding: 0 6px !important;
+    gap: 0 !important;
+    flex: 0 0 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    transition: padding 0.2s ease, gap 0.2s ease, background-color 0.2s ease, color 0.2s ease !important;
+}
+
+.email-list-header-actions .folder-tab > .ng-slot {
+    flex: 0 0 auto !important;
+}
+
+.email-list-header-actions .folder-tab > span:not(.ng-slot) {
+    display: inline-block !important;
+    max-width: 0 !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+    transition: max-width 0.22s ease, opacity 0.18s ease !important;
+}
+
+.email-list-header-actions .folder-tab.active {
+    padding: 0 9px !important;
+    gap: 5px !important;
+}
+
+.email-list-header-actions .folder-tab.active > span:not(.ng-slot) {
+    max-width: 72px !important;
+    opacity: 1 !important;
+}
+
+.mobile-pick-account-btn,
+.mobile-panel-close-btn {
+    display: none;
+}
+
+/* ==================== Modern Mobile UI Redesign (Desktop Untouched) ==================== */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 10px !important;
+        justify-content: flex-end !important;
+    }
+
+    .navbar-brand {
+        display: none !important;
+    }
+
+    .mobile-nav-menu-btn {
+        height: 38px !important;
+        min-height: 38px !important;
+        padding: 0 12px !important;
+        border-radius: 12px !important;
+        gap: 5px !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+    }
+
+    .app-shell-body {
+        flex-direction: column !important;
+        margin-top: 56px !important;
+        height: calc(100dvh - 56px) !important;
+    }
+
+    /* Single-Row Top Bar: Feature Pills (Icon-Only by default, Active expands text) + Settings */
+    .app-side-menu {
+        position: fixed !important;
+        top: 9px !important;
+        left: 10px !important;
+        right: 92px !important;
+        width: auto !important;
+        height: 38px !important;
+        margin: 0 !important;
+        padding: 3px !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 3px !important;
+        border-radius: 12px !important;
+        background: #eef1f5 !important;
+        border: none !important;
+        box-shadow: none !important;
+        z-index: 210 !important;
+        overflow-x: auto !important;
+        scrollbar-width: none;
+    }
+
+    .app-side-menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    .app-side-menu-item {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-width: 34px !important;
+        height: 32px !important;
+        min-height: 32px !important;
+        padding: 0 8px !important;
+        flex-direction: row !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 0 !important;
+        border-radius: 9px !important;
+        font-size: 12.5px !important;
+        color: #64748b !important;
+        background: transparent !important;
+        border: none !important;
+        overflow: hidden !important;
+        transition: padding 0.22s ease, gap 0.22s ease, background-color 0.2s ease, color 0.2s ease !important;
+    }
+
+    .app-side-menu-icon,
+    .app-side-menu-icon svg {
+        width: 18px !important;
+        height: 18px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .app-side-menu-label {
+        display: inline-block !important;
+        max-width: 0 !important;
+        opacity: 0 !important;
+        overflow: hidden !important;
+        white-space: nowrap !important;
+        font-size: 12.5px !important;
+        line-height: 1 !important;
+        transition: max-width 0.22s ease, opacity 0.18s ease !important;
+    }
+
+    .app-side-menu-item.is-active {
+        padding: 0 11px !important;
+        gap: 5px !important;
+        background: #ffffff !important;
+        color: #141518 !important;
+        font-weight: 600 !important;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    .app-side-menu-item.is-active .app-side-menu-label {
+        max-width: 72px !important;
+        opacity: 1 !important;
+    }
+
+    .app-side-menu-item.is-active::before {
+        display: none !important;
+    }
+
+    .app-shell-stage > .main-container,
+    .postiz-page-container,
+    .vault-page-container,
+    .bots-page-container {
+        padding: 8px !important;
+        flex-direction: column !important;
+    }
+
+    /* App-Style Bottom-Sheet Popups for Groups & Accounts on Mobile */
+    .group-panel,
+    .account-panel {
+        position: fixed !important;
+        top: 68px !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: auto !important;
+        width: 100% !important;
+        flex: none !important;
+        max-width: 100% !important;
+        border-radius: 20px 20px 0 0 !important;
+        z-index: 140 !important;
+        background: #ffffff !important;
+        transform: translateY(105%) !important;
+        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease !important;
+        box-shadow: none !important;
+    }
+
+    .group-panel.show,
+    .account-panel.show {
+        transform: translateY(0) !important;
+        box-shadow: 0 -10px 36px rgba(15, 23, 42, 0.18) !important;
+    }
+
+    .mobile-panel-close-btn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        height: 32px;
+        padding: 0 12px;
+        margin-left: 4px;
+        border-radius: 999px;
+        border: none;
+        background: #141518;
+        color: #b4ff39;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    /* Clean 3-Segment Mobile Quickbar */
+    .content-area {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        min-height: 0 !important;
+    }
+
+    .mobile-quickbar {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 4px !important;
+        padding: 4px !important;
+        border-radius: 12px !important;
+        background: #eef1f5 !important;
+        border: none !important;
+    }
+
+    .mobile-quickbar-btn,
+    .mobile-quickbar-btn.active,
+    .mobile-quickbar-btn.is-active,
+    .mobile-quickbar-btn[aria-pressed="true"] {
+        padding: 7px 8px !important;
+        border-radius: 9px !important;
+        border: none !important;
+        outline: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        text-align: center !important;
+        align-items: center !important;
+    }
+
+    .mobile-quickbar-btn.active,
+    .mobile-quickbar-btn.is-active,
+    .mobile-quickbar-btn[aria-pressed="true"] {
+        background: #ffffff !important;
+        box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    .mobile-quickbar-label {
+        font-size: 10px !important;
+        color: #64748b !important;
+    }
+
+    .mobile-quickbar-value {
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        color: #141518 !important;
+    }
+
+    /* Full-Width Single-Column Email List & Detail */
+    .email-list-panel {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        flex: 1 1 auto !important;
+        height: auto !important;
+        border-radius: 14px !important;
+        background: #ffffff !important;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+    }
+
+    .email-list-panel.hidden {
+        display: none !important;
+    }
+
+    .email-detail-panel {
+        display: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        flex: 1 1 auto !important;
+        height: auto !important;
+        border-radius: 14px !important;
+        background: #ffffff !important;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+    }
+
+    .email-list-panel.hidden + .email-detail-panel {
+        display: flex !important;
+    }
+
+    .email-list-header h2 {
+        background: none !important;
+        box-shadow: none !important;
+    }
+
+    .empty-state {
+        padding: 40px 20px !important;
+    }
+
+    .empty-state-icon {
+        width: 56px !important;
+        height: 56px !important;
+        border-radius: 16px !important;
+        background: #f1f5f9 !important;
+        margin-bottom: 12px !important;
+    }
+
+    .empty-state-text {
+        font-size: 14px !important;
+        color: #475569 !important;
+    }
+
+    .mobile-pick-account-btn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        margin-top: 14px;
+        padding: 9px 18px;
+        border-radius: 10px;
+        border: none;
+        background: #141518;
+        color: #b4ff39;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+}
+
+
+
+
+

@@ -1,0 +1,82 @@
+        :root {
+            --skin-app-bg: #f4f5f7;
+            --skin-surface: #ffffff;
+            --skin-surface-muted: #f7f8fa;
+            --skin-surface-soft: #f1f3f6;
+            --skin-surface-hover: #eaedf2;
+            --skin-surface-active: #e4e8ef;
+            --skin-border: transparent;
+            --skin-border-strong: transparent;
+            --skin-text: #141518;
+            --skin-text-muted: #6e7480;
+            --skin-text-soft: #8d939f;
+            --skin-primary: #141518;
+            --skin-primary-hover: #262930;
+            --skin-primary-text: #ffffff;
+            --skin-lime: #b4ff39;
+            --skin-lime-strong: #9ef01a;
+            --skin-lime-soft: #eefcd9;
+            --skin-lime-wash: #f5feea;
+            --skin-lime-ink: #3d7a0a;
+            --skin-accent: #141518;
+            --skin-accent-soft: #eefcd9;
+            --skin-accent-border: transparent;
+            --skin-danger: #f43f5e;
+            --skin-danger-soft: #fff1f3;
+            --skin-shadow: rgba(20, 21, 24, 0.04);
+            --skin-shadow-float: rgba(20, 21, 24, 0.08);
+            --skin-overlay: rgba(20, 21, 24, 0.44);
+        }
+
+        html {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100%;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+            background-color: var(--skin-app-bg);
+            color: var(--skin-text);
+            line-height: 1.55;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            font-variant-numeric: tabular-nums;
+        }
+
+        :root[data-theme="dark"],
+        html[data-theme="dark"] {
+            --skin-app-bg: #0f1114;
+            --skin-surface: #171a1f;
+            --skin-surface-muted: #1c2026;
+            --skin-surface-soft: #22262e;
+            --skin-surface-hover: #2a2f39;
+            --skin-surface-active: #323845;
+            --skin-border: transparent;
+            --skin-border-strong: transparent;
+            --skin-text: #f3f5f8;
+            --skin-text-muted: #9aa2b1;
+            --skin-text-soft: #717988;
+            --skin-primary: #b4ff39;
+            --skin-primary-hover: #c5ff66;
+            --skin-primary-text: #141518;
+            --skin-lime: #b4ff39;
+            --skin-lime-strong: #9ef01a;
+            --skin-lime-soft: rgba(180, 255, 57, 0.14);
+            --skin-lime-wash: rgba(180, 255, 57, 0.07);
+            --skin-lime-ink: #b4ff39;
+            --skin-accent: #b4ff39;
+            --skin-accent-soft: rgba(180, 255, 57, 0.14);
+            --skin-accent-border: transparent;
+            --skin-danger: #fb7185;
+            --skin-danger-soft: rgba(244, 63, 94, 0.16);
+            --skin-shadow: rgba(0, 0, 0, 0.32);
+            --skin-shadow-float: rgba(0, 0, 0, 0.5);
+            --skin-overlay: rgba(0, 0, 0, 0.72);
+        }

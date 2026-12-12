@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>密码管理</title>
+  <link rel="stylesheet" href="/static/css/vault.css" />
+</head>
+<body>
+  <div class="vault-app" id="vaultApp">
+    <!-- Left Sidebar -->
+    <aside class="vault-sidebar" aria-label="密码分类导航">
+      <div class="vault-brand">
+        <div class="vault-brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            <circle cx="12" cy="16" r="1"></circle>
+          </svg>
+        </div>
+        <div class="vault-brand-text">
+          <h1>密码管理</h1>
+          <p id="vaultTotalHint">加密存储 0 条记录</p>
+        </div>
+      </div>
+
+      <button type="button" class="vault-btn vault-btn-primary vault-sidebar-cta" id="sidebarAddBtn">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>添加账号密码</span>
+      </button>
+
+      <div class="vault-nav-section">
+        <div class="vault-nav-label">视图筛选</div>
+        <nav class="vault-nav-list" id="vaultScopeNav">
+          <button type="button" class="vault-nav-item is-active" data-scope="all">
+            <span class="vault-nav-name">全部记录</span>
+            <span class="vault-nav-count" id="countAll">0</span>
+          </button>
+          <button type="button" class="vault-nav-item" data-scope="favorite">
+            <span class="vault-nav-name">已收藏</span>
+            <span class="vault-nav-count" id="countFavorite">0</span>
+          </button>
+          <button type="button" class="vault-nav-item" data-scope="cat:social">
+            <span class="vault-nav-name">社交平台</span>
+            <span class="vault-nav-count" id="countSocial">0</span>
+          </button>
+          <button type="button" class="vault-nav-item" data-scope="cat:dev_ai">
+            <span class="vault-nav-name">开发与 AI</span>
+            <span class="vault-nav-count" id="countDevAi">0</span>
+          </button>
+          <button type="button" class="vault-nav-item" data-scope="cat:general">
+            <span class="vault-nav-name">邮箱与常用</span>
+            <span class="vault-nav-count" id="countGeneral">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="vault-nav-section">
+        <label class="vault-nav-label" for="emailFilterSelect">按绑定邮箱筛选</label>
+        <select id="emailFilterSelect" class="vault-select">
+          <option value="">全部绑定邮箱</option>
+        </select>
+      </div>
+
+      <div class="vault-nav-section vault-nav-section--grow">
+        <div class="vault-nav-label">已存平台</div>
+        <div class="vault-platform-filter-list" id="savedPlatformList">
+          <div class="vault-muted-tip">暂无已保存的平台</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="vault-main">
+      <header class="vault-topbar">
+        <div class="vault-topbar-left">
+          <h2 id="vaultViewTitle">全部账号密码</h2>
+          <div class="vault-context-meta" id="vaultContextMeta"></div>
+          <button type="button" class="vault-btn vault-btn-ghost vault-btn-sm" id="clearEmailFilterBtn" hidden>
+            查看全部邮箱
+          </button>
+          <button type="button" class="vault-btn vault-btn-ghost vault-btn-sm" id="backToMailBtn" hidden>
+            返回邮箱列表
+          </button>
+        </div>
+
+        <div class="vault-topbar-right">
+          <div class="vault-search-box">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="vaultSearchInput" placeholder="搜索平台、账号、绑定邮箱或网址..." autocomplete="off" />
+          </div>
+          <button type="button" class="vault-btn vault-btn-primary" id="topbarAddBtn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>新增密码</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="vault-content" id="vaultContent">
+        <div class="vault-list-header" id="vaultListHeader" hidden>
+          <div class="vault-col-platform">平台 / 绑定邮箱</div>
+          <div class="vault-col-user">登录账号</div>
+          <div class="vault-col-pass">密码</div>
+          <div class="vault-col-actions">操作</div>
+        </div>
+        <div class="vault-list" id="vaultList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Credential Modal -->
+  <div class="vault-modal-backdrop" id="credentialModal" hidden>
+    <div class="vault-modal" role="dialog" aria-modal="true" aria-labelledby="credentialModalTitle">
+      <div class="vault-modal-header">
+        <h3 id="credentialModalTitle">添加账号密码</h3>
+        <button type="button" class="vault-icon-btn" id="closeCredentialModalBtn" aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="credentialForm" class="vault-modal-form" autocomplete="off" novalidate>
+        <div class="vault-modal-body">
+          <input type="hidden" id="fieldId" />
+
+          <div class="vault-field">
+            <div class="vault-field-head">
+              <label for="platformPickerSearch">选择平台</label>
+              <input type="search" id="platformPickerSearch" class="vault-mini-search" placeholder="筛选平台..." />
+            </div>
+            <div class="vault-platform-grid" id="platformPickerGrid"></div>
+          </div>
+
+          <div class="vault-form-row">
+            <div class="vault-field">
+              <label for="fieldPlatformName">平台名称</label>
+              <input type="text" id="fieldPlatformName" class="vault-input" placeholder="例如：X (Twitter) 或自定义网站名" maxlength="80" required />
+            </div>
+            <div class="vault-field">
+              <label for="fieldCategory">分类</label>
+              <select id="fieldCategory" class="vault-select">
+                <option value="social">社交平台</option>
+                <option value="dev_ai">开发与 AI</option>
+                <option value="general">邮箱与常用</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="vault-field">
+            <div class="vault-field-head">
+              <label for="fieldLinkedEmail">关联邮箱（可选）</label>
+              <button type="button" class="vault-text-btn" id="fillUsernameFromEmailBtn">同步填入账号栏</button>
+            </div>
+            <input type="text" id="fieldLinkedEmail" list="outlookEmailDatalist" class="vault-input" placeholder="选择或输入绑定的 Outlook 邮箱" maxlength="200" />
+            <datalist id="outlookEmailDatalist"></datalist>
+          </div>
+
+          <div class="vault-form-row">
+            <div class="vault-field">
+              <label for="fieldUsername">登录账号 / 用户名</label>
+              <input type="text" id="fieldUsername" class="vault-input" placeholder="邮箱、手机号或用户名" maxlength="200" required />
+            </div>
+            <div class="vault-field">
+              <label for="fieldUrl">登录网址（可选）</label>
+              <input type="text" id="fieldUrl" class="vault-input" placeholder="https://x.com/i/flow/login" maxlength="500" />
+            </div>
+          </div>
+
+          <div class="vault-field">
+            <div class="vault-field-head">
+              <label for="fieldPassword">登录密码</label>
+              <button type="button" class="vault-text-btn" id="generatePasswordBtn">一键生成强密码</button>
+            </div>
+            <div class="vault-password-input-wrap">
+              <input type="password" id="fieldPassword" class="vault-input" placeholder="输入密码（编辑时留空表示不修改）" maxlength="500" />
+              <button type="button" class="vault-icon-btn vault-input-eye" id="toggleFieldPasswordBtn" title="显示/隐藏密码" aria-label="显示或隐藏密码">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+            <div class="vault-strength-row" id="passwordStrengthRow" hidden>
+              <div class="vault-strength-track">
+                <div class="vault-strength-bar" id="passwordStrengthBar"></div>
+              </div>
+              <span class="vault-strength-label" id="passwordStrengthLabel">密码强度</span>
+            </div>
+          </div>
+
+          <div class="vault-field">
+            <label for="fieldNotes">备注 / 2FA 恢复码（加密保存，可选）</label>
+            <textarea id="fieldNotes" class="vault-textarea" rows="3" placeholder="可记录 2FA 密钥、安全问题、辅助邮箱或账号用途..." maxlength="2000"></textarea>
+          </div>
+        </div>
+
+        <div class="vault-form-error" id="credentialFormError" role="alert" hidden></div>
+
+        <div class="vault-modal-footer">
+          <label class="vault-check-inline">
+            <input type="checkbox" id="fieldFavorite" />
+            <span>加入收藏夹</span>
+          </label>
+          <div class="vault-modal-actions">
+            <button type="button" class="vault-btn vault-btn-ghost" id="cancelCredentialModalBtn">取消</button>
+            <button type="submit" class="vault-btn vault-btn-primary" id="saveCredentialBtn">保存密码</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="vault-modal-backdrop" id="deleteModal" hidden>
+    <div class="vault-modal vault-modal--sm" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <div class="vault-modal-header">
+        <h3 id="deleteModalTitle">确认删除</h3>
+        <button type="button" class="vault-icon-btn" id="closeDeleteModalBtn" aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="vault-modal-body">
+        <p class="vault-delete-desc" id="deleteModalDesc">确定要删除这条账号密码记录吗？删除后无法恢复。</p>
+      </div>
+      <div class="vault-modal-footer">
+        <div></div>
+        <div class="vault-modal-actions">
+          <button type="button" class="vault-btn vault-btn-ghost" id="cancelDeleteModalBtn">取消</button>
+          <button type="button" class="vault-btn vault-btn-danger" id="confirmDeleteBtn">确认删除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="vault-toast" id="vaultToast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/js/vault.js"></script>
+</body>
+</html>

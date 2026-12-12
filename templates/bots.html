@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bots 实例编排与 3D 沙盘</title>
+  <link rel="stylesheet" href="/static/css/bots.css" />
+</head>
+<body>
+  <div class="bots-shell" id="botsShell">
+    <!-- Top Mode Bar -->
+    <header class="bots-topbar">
+      <div class="bots-topbar-left">
+        <div class="bots-brand-dot" aria-hidden="true"></div>
+        <h1 class="bots-topbar-title">Bots 控制中心</h1>
+        <span class="bots-arch-badge">编排层 → 实例层 → 指纹层</span>
+      </div>
+
+      <div class="bots-mode-tabs" role="tablist" aria-label="Bots 视图模式">
+        <button
+          type="button"
+          class="bots-mode-tab is-active"
+          data-bots-mode="3d"
+          role="tab"
+          aria-selected="true"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+          <span>3D 概览 · HQ 总部</span>
+        </button>
+        <button
+          type="button"
+          class="bots-mode-tab"
+          data-bots-mode="live"
+          role="tab"
+          aria-selected="false"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span>实时 · 多开管理</span>
+        </button>
+      </div>
+
+      <div class="bots-topbar-right">
+        <button type="button" class="bots-ghost-btn" id="openArchModalBtn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>架构蓝图</span>
+        </button>
+        <a href="/static/bots-hq.html#hq" target="_blank" rel="noreferrer" class="bots-ghost-btn" id="openHqExternalBtn" title="在新标签页全屏打开 3D HQ">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>独立窗口</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 3D Overview View (Default: agentplaytogether Theme 10 HQ) -->
+    <section class="bots-view-3d" id="botsView3d">
+      <iframe
+        id="bots3dFrame"
+        class="bots-3d-frame"
+        src="/static/bots-hq.html#hq"
+        title="Agent 战术大屏 · 主题 10 HQ 智能总部"
+      ></iframe>
+    </section>
+
+    <!-- Live Multi-Account / Multi-Instance View -->
+    <section class="bots-view-live" id="botsViewLive" hidden>
+      <div class="live-mobile-scrim" id="liveMobileScrim"></div>
+      <!-- Left Instance / Account List (Desktop inline, Mobile bottom-sheet popup) -->
+      <aside class="live-list-panel" id="liveListPanel" aria-label="多开实例列表">
+        <div class="live-list-header">
+          <div class="live-list-title-wrap">
+            <span class="live-list-title" id="liveListTitle">全部账号实例</span>
+            <span class="live-list-count" id="liveListCount">0</span>
+          </div>
+          <div class="live-list-actions">
+            <button type="button" class="live-icon-btn" id="refreshInstancesBtn" title="刷新列表">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+            </button>
+            <button type="button" class="live-add-btn" id="addInstanceBtn">+ 新增</button>
+            <button type="button" class="live-mobile-list-close" id="closeMobileListBtn">收起</button>
+          </div>
+        </div>
+
+        <div class="live-instance-list" id="liveInstanceList"></div>
+      </aside>
+
+      <!-- Right Pure Browser Viewport -->
+      <main class="live-browser-stage" id="liveBrowserStage">
+        <div class="live-browser-bar">
+          <div class="live-browser-left-group">
+            <button type="button" class="live-circle-btn" id="liveMenuBtn" title="切换/展开列表">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="4" y1="9" x2="20" y2="9"></line>
+                <line x1="4" y1="15" x2="20" y2="15"></line>
+              </svg>
+            </button>
+            <div class="live-browser-account">
+              <span class="live-status-dot" id="previewStatusDot"></span>
+              <span class="live-browser-account-name" id="previewTopTitle">Muse · 未选择</span>
+              <span class="live-browser-iso-pill" id="previewIsoPill">沙盒 #1</span>
+            </div>
+          </div>
+
+          <div class="live-center-avatar-badge" id="liveCenterAvatarBadge">
+            <span class="live-center-avatar" id="liveCenterAvatar">🐣</span>
+            <span class="live-center-idx" id="liveCenterIdx">#1</span>
+          </div>
+
+          <form class="live-browser-url-form" id="browserUrlForm">
+            <input
+              type="url"
+              id="browserUrlInput"
+              class="live-browser-url-input"
+              placeholder="https://muse.ai"
+              aria-label="当前实例页面地址"
+            />
+            <button type="submit" class="live-browser-bar-btn" title="跳转">前往</button>
+          </form>
+
+          <div class="live-browser-actions">
+            <button type="button" class="live-list-pill-btn live-action-pill" id="fillEmailBtn" title="自动填充当前选中邮箱">填邮箱</button>
+            <button type="button" class="live-list-pill-btn live-action-pill live-action-pill--lime" id="autoCodeBtn" title="拉取最新邮件验证码并自动填入">取码填入</button>
+            <button type="button" class="live-list-pill-btn" id="openAccountListBtn">列表</button>
+            <button type="button" class="live-icon-btn" id="reloadBrowserBtn" title="刷新当前无头实例">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+            </button>
+            <a href="https://muse.ai" target="_blank" rel="noreferrer" class="live-icon-btn" id="openBrowserExternalBtn" title="在外部新标签页打开">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="live-browser-frame-wrap" id="liveBrowserViewport" tabindex="0" title="点击或直接键盘输入即可与隔离无头浏览器交互">
+          <div class="live-browser-loading" id="liveBrowserLoading">
+            <div class="live-browser-spinner"></div>
+            <span id="liveBrowserLoadingText">正在启动独立指纹隔离无头浏览器...</span>
+          </div>
+          <img
+            id="liveBrowserStreamImg"
+            class="live-browser-stream-img"
+            alt="无头指纹隔离浏览器实时画面"
+            draggable="false"
+            hidden
+          />
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <!-- Add / Edit Instance Modal -->
+  <div class="bots-modal-backdrop" id="instanceModalBackdrop" hidden>
+    <div class="bots-modal" role="dialog" aria-modal="true" aria-labelledby="instanceModalTitle">
+      <div class="bots-modal-header">
+        <h3 id="instanceModalTitle">新增多开实例</h3>
+        <button type="button" class="live-icon-btn" id="closeInstanceModalBtn">×</button>
+      </div>
+      <form id="instanceForm" class="bots-modal-body">
+        <input type="hidden" id="formInstanceId" />
+        <div class="bots-form-grid">
+          <label class="bots-field">
+            <span>所属应用</span>
+            <select id="formApp">
+              <option value="muse">Muse</option>
+              <option value="hark">Hark</option>
+            </select>
+          </label>
+          <label class="bots-field">
+            <span>实例名称</span>
+            <input type="text" id="formName" placeholder="如：Muse · Node 06" required />
+          </label>
+          <label class="bots-field">
+            <span>绑定账号 / 邮箱</span>
+            <input type="text" id="formAccount" placeholder="如：user06@outlook.com" required />
+          </label>
+          <label class="bots-field">
+            <span>目标页面 URL</span>
+            <input type="url" id="formTargetUrl" placeholder="https://muse.ai" />
+          </label>
+          <label class="bots-field">
+            <span>编排层方案</span>
+            <select id="formOrchestrator">
+              <option value="android-container-platform">android-container-platform (Redroid + Web)</option>
+              <option value="DroidFarm">DroidFarm (代理→语言/时区/GPS 自动匹配)</option>
+              <option value="Super Farm">Super Farm (Docker Android 农场)</option>
+              <option value="CloakBrowser Manager">CloakBrowser Manager (CDP 网页隔离)</option>
+            </select>
+          </label>
+          <label class="bots-field">
+            <span>实例层引擎</span>
+            <select id="formContainerEngine">
+              <option value="Redroid 14 Docker">Redroid 14 Docker</option>
+              <option value="Redroid 14 + CDP">Redroid 14 + CDP</option>
+              <option value="Chromium CDP">Chromium CDP</option>
+              <option value="LDPlayer Bridge">LDPlayer Bridge</option>
+            </select>
+          </label>
+          <label class="bots-field">
+            <span>指纹伪装层</span>
+            <select id="formSpoofMethod">
+              <option value="damru OS-level">damru OS-level (Android 原生级)</option>
+              <option value="Redroid Kernel">Redroid Kernel (系统属性欺骗)</option>
+              <option value="CloakBrowser CDP">CloakBrowser CDP (浏览器指纹)</option>
+            </select>
+          </label>
+          <label class="bots-field">
+            <span>代理类型</span>
+            <select id="formProxyType">
+              <option value="SOCKS5">SOCKS5</option>
+              <option value="HTTP">HTTP</option>
+            </select>
+          </label>
+          <label class="bots-field">
+            <span>独立代理地址</span>
+            <input type="text" id="formProxyHost" placeholder="如：127.0.0.1:7890" />
+          </label>
+          <label class="bots-field" style="grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 8px;">
+            <input type="checkbox" id="formUseProxy" style="width: auto;" />
+            <span>启用独立代理（勾选后该沙盒流量将走上方独立代理）</span>
+          </label>
+        </div>
+        <div class="bots-modal-footer">
+          <button type="button" class="bots-ghost-btn" id="cancelInstanceModalBtn">取消</button>
+          <button type="submit" class="live-add-btn">保存实例</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Architecture Reference Modal -->
+  <div class="bots-modal-backdrop" id="archModalBackdrop" hidden>
+    <div class="bots-modal bots-modal--wide" role="dialog" aria-modal="true" aria-labelledby="archModalTitle">
+      <div class="bots-modal-header">
+        <h3 id="archModalTitle">三层目标架构与开源参考矩阵</h3>
+        <button type="button" class="live-icon-btn" id="closeArchModalBtn">×</button>
+      </div>
+      <div class="bots-modal-body bots-arch-content">
+        <div class="bots-arch-pipeline">
+          <div class="bots-arch-layer">
+            <span class="bots-arch-tag">Layer 1 · 编排层</span>
+            <strong>类似雷电多开器</strong>
+            <p>多实例生命周期、并发调度、代理 → 语言/时区/GPS 自动匹配</p>
+          </div>
+          <div class="bots-arch-arrow">→</div>
+          <div class="bots-arch-layer">
+            <span class="bots-arch-tag">Layer 2 · 实例层</span>
+            <strong>Android 容器 / CDP</strong>
+            <p>基于 Redroid Docker 或独立 Chromium CDP，每实例独立网络隔离</p>
+          </div>
+          <div class="bots-arch-arrow">→</div>
+          <div class="bots-arch-layer">
+            <span class="bots-arch-tag">Layer 3 · 指纹层</span>
+            <strong>OS 级设备身份伪装</strong>
+            <p>IMEI / Android ID / 序列号 / Build 指纹 / MAC / 系统级 GPS 注入</p>
+          </div>
+        </div>
+
+        <div class="bots-ref-grid">
+          <div class="bots-ref-card">
+            <div class="bots-ref-head"><strong>android-container-platform</strong><span>首选主基线</span></div>
+            <p>Redroid + 微服务，自带 Web Dashboard，支持 50+ 并发实例，完整设备欺骗（IMEI/Android ID/序列号/Build）+ 独立代理 IP + GPS 注入。</p>
+          </div>
+          <div class="bots-ref-card">
+            <div class="bots-ref-head"><strong>DroidFarm</strong><span>编排与一致性</span></div>
+            <p>支持 Windows/macOS/Linux，每个模拟器独立代理并自动匹配系统语言、时区、GPS 与代理 GeoIP。</p>
+          </div>
+          <div class="bots-ref-card">
+            <div class="bots-ref-head"><strong>Super Farm</strong><span>Apache-2.0</span></div>
+            <p>Linux 上的 Docker Android 容器农场，Web 面板 / CLI / API 管理，每设备可配独立 VPN 或代理。</p>
+          </div>
+          <div class="bots-ref-card">
+            <div class="bots-ref-head"><strong>damru</strong><span>OS 级指纹</span></div>
+            <p>Redroid + Chrome via CDP，Android 原生 OS 层级指纹欺骗（非桌面浏览器模拟），指纹伪装层核心参考。</p>
+          </div>
+          <div class="bots-ref-card">
+            <div class="bots-ref-head"><strong>CloakBrowser Manager</strong><span>网页端隔离</span></div>
+            <p>自托管浏览器配置文件管理器，REST API + CDP，唯一设备指纹（注意二进制不可修改/再分发许可限制）。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bots-toast" id="botsToast" hidden></div>
+  <script src="/static/js/bots.js"></script>
+</body>
+</html>

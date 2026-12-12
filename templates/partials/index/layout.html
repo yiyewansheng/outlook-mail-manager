@@ -1,0 +1,523 @@
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <span class="ng-slot ng-slot--brand" data-glass-icon="mail"></span>
+            <span class="navbar-brand-title">Outlook 邮件</span>
+            <div class="navbar-brand-meta">
+                <div class="app-version" id="appVersion">
+                    <button class="app-version-chip" id="appVersionChip" type="button" aria-expanded="false"
+                        aria-controls="appVersionPopover" onclick="return toggleVersionPopover()">
+                        <span class="app-version-chip__label">版本</span>
+                        <span class="app-version-chip__value" id="appVersionValue">v{{ app_version }}</span>
+                        <span class="app-version-chip__upgrade-badge" id="appVersionUpgradeBadge" hidden aria-hidden="true">
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 12.5V3.5"></path>
+                                <path d="M4.5 7L8 3.5 11.5 7"></path>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="app-version-popover" id="appVersionPopover" role="dialog" aria-label="版本信息"
+                        aria-hidden="true" hidden>
+                        <div class="app-version-popover__eyebrow">当前版本</div>
+                        <div class="app-version-popover__value" id="appVersionPopoverValue">v{{ app_version }}</div>
+                        <div class="app-version-popover__meta">
+                            <span class="app-version-status" id="appVersionStatus" data-state="checking">检查中</span>
+                            <span class="app-version-popover__hint" id="appVersionHint">正在检查仓库版本...</span>
+                        </div>
+                        <div class="app-version-popover__actions">
+                            <button class="app-version-link" id="copyAppVersionBtn" type="button"
+                                onclick="copyAppVersion()">复制版本号</button>
+                            <a href="{{ changelog_url }}" target="_blank" rel="noreferrer" class="app-version-link"
+                                id="appVersionActionLink" data-default-label="查看更新日志">
+                                查看更新日志
+                            </a>
+                            <button class="app-version-link app-version-link--primary" id="appVersionWindowsUpdateBtn"
+                                type="button" onclick="startWindowsUpdate()" hidden>
+                                立即升级
+                            </button>
+                            <button class="app-version-link app-version-link--primary" id="appVersionDockerUpdateBtn"
+                                type="button" data-default-label="Docker 更新" data-unavailable-label="不可在线更新"
+                                onclick="startDockerUpdate()" hidden>
+                                Docker 更新
+                            </button>
+                        </div>
+                        <div class="app-version-popover__hint">
+                            Windows 桌面版与启用后的 Docker 部署支持在线更新，其他部署方式请参考
+                            <a href="https://github.com/assast/outlookEmail#readme" target="_blank" rel="noreferrer">README</a>。
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="navbar-center">
+            <div class="current-account" id="currentAccount" onclick="copyCurrentEmail()" title="点击复制邮箱地址">
+                当前邮箱：<strong id="currentAccountEmail"></strong>
+            </div>
+        </div>
+        <div class="navbar-actions">
+                <button class="mobile-nav-menu-btn" id="mobileNavMenuBtn" type="button" aria-expanded="false"
+                aria-controls="navbarActionsMenu">
+                <span class="ng-slot ng-slot--sm" data-glass-icon="sliders"></span>
+                <span>设置</span>
+            </button>
+            <div class="navbar-actions-menu" id="navbarActionsMenu">
+                <button class="navbar-btn" type="button" onclick="showICloudManagement()">iCloud 管理</button>
+                <!-- Mobile only buttons -->
+                <button class="navbar-btn mobile-only-btn" id="refreshTokensBtn" type="button" onclick="showRefreshModal()">Token刷新管理</button>
+                <button class="navbar-btn mobile-only-btn" id="emailShareManagementBtn" type="button" onclick="showEmailShareManagementModal()">分享管理</button>
+                <button class="navbar-btn mobile-only-btn" id="exportAccountsBtn" type="button" onclick="showExportModal()">导出邮箱</button>
+                <button class="navbar-btn mobile-only-btn" id="openSettingsBtn" style="display: inline-flex; align-items: center; gap: 4px;" type="button" onclick="showSettingsModal()">
+                    <span class="ng-slot ng-slot--xs" data-glass-icon="sliders"></span>
+                    <span>设置</span>
+                </button>
+                <button class="navbar-btn mobile-only-btn" id="outlookUploadAccountsBtn" type="button" onclick="showOutlookUploadAccountsModal()">Outlook 邮箱</button>
+                <button class="navbar-btn mobile-only-btn" id="projectManagementBtn" type="button" style="display: none;" onclick="showProjectManagementModal()">项目管理</button>
+                <button class="navbar-btn mobile-only-btn" type="button" onclick="showForwardingManagement()">邮件转发</button>
+                <button class="navbar-btn mobile-only-btn" type="button" onclick="showRefreshStrategyManagement()">Token 刷新策略</button>
+                <button class="navbar-btn mobile-only-btn" id="logoutBtn" type="button" onclick="logout()">退出登录</button>
+                
+                <button class="navbar-icon-btn desktop-only-btn" id="desktopSettingsBtn" type="button" onclick="showSettingsModal()" title="系统常规设置">
+                    <span class="ng-slot" data-glass-icon="sliders"></span>
+                </button>
+                
+                <button class="navbar-icon-btn desktop-only-btn" id="desktopOutlookUploadAccountsBtn" type="button" onclick="showOutlookUploadAccountsModal()" title="Outlook 邮箱">
+                    <span class="ng-slot" data-glass-icon="mail"></span>
+                </button>
+
+                <button class="navbar-icon-btn desktop-only-btn" id="desktopLogoutBtn" type="button" onclick="logout()" title="退出登录">
+                    <span class="ng-slot" data-glass-icon="logout"></span>
+                </button>
+
+                <!-- Desktop Only "更多功能" Dropdown -->
+                <div class="navbar-dropdown desktop-only-dropdown" id="navbarMoreFunctionsDropdown">
+                    <button class="navbar-icon-btn dropdown-toggle" type="button" title="更多功能">
+                        <span class="ng-slot" data-glass-icon="more-v"></span>
+                    </button>
+                    <div class="navbar-dropdown-menu">
+                        <button class="dropdown-item" type="button" onclick="showRefreshModal()">Token 刷新管理</button>
+                        <button class="dropdown-item" type="button" onclick="showEmailShareManagementModal()">分享管理</button>
+                        <button class="dropdown-item" id="desktopProjectManagementBtn" type="button" style="display: none;" onclick="showProjectManagementModal()">项目管理</button>
+                        <button class="dropdown-item" type="button" onclick="showForwardingManagement()">邮件转发</button>
+                        <button class="dropdown-item" type="button" onclick="showRefreshStrategyManagement()">Token 刷新策略</button>
+                    </div>
+                </div>
+                
+                <a class="navbar-icon-btn desktop-only-btn" href="https://github.com/assast/outlookEmail" target="_blank" rel="noreferrer noopener" title="前往 GitHub" style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">
+                    <span class="ng-slot" data-glass-icon="github"></span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    {% include "partials/index/forwarding-management.html" %}
+    {% include "partials/index/refresh-strategy-management.html" %}
+
+    <!-- 左侧功能侧边菜单 + 主功能区 -->
+    <div class="app-shell-body" id="appShellBody">
+        <aside class="app-side-menu" id="appSideMenu" aria-label="功能侧边菜单">
+            <button type="button" class="app-side-menu-item is-active" data-feature-view="mail" title="Outlook 邮箱管理" aria-current="page">
+                <span class="app-side-menu-icon" data-glass-icon="mail"></span>
+                <span class="app-side-menu-label">邮箱管理</span>
+            </button>
+            <button type="button" class="app-side-menu-item" data-feature-view="postiz" title="Postiz (gitroomhq/postiz-app)">
+                <span class="app-side-menu-icon app-side-menu-icon--postiz" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 60 60" fill="none">
+                        <path d="M12.8816 11.4648C12.9195 12.0781 12.9731 12.7698 13.0342 13.5594L15.2408 42.0719C15.4874 45.2588 15.6107 46.8522 16.3251 48.0214C16.9535 49.0498 17.8913 49.853 19.0042 50.3156C20.2694 50.8416 21.8629 50.7183 25.0497 50.4717L46.8877 48.7817C48.9537 48.6218 50.3501 48.5137 51.3952 48.2628C51.0447 49.0858 50.5039 49.8189 49.8121 50.3992C48.7623 51.2797 47.205 51.6389 44.0905 52.3574L22.7476 57.2805C19.633 57.9989 18.0757 58.3581 16.7463 58.0264C15.5769 57.7346 14.5299 57.0801 13.7554 56.1566C12.8749 55.1069 12.5156 53.5496 11.7972 50.435L5.36942 22.569C4.651 19.4544 4.29178 17.8972 4.62351 16.5677C4.91531 15.3983 5.56982 14.3513 6.49325 13.5768C7.54303 12.6963 9.10032 12.3371 12.2149 11.6186L12.8816 11.4648Z" fill="#612BD3"/>
+                        <path d="M21.5681 5.49237L43.4061 3.80233C45.0283 3.67679 46.1402 3.59211 47.007 3.59582C47.8534 3.59945 48.3108 3.69053 48.6454 3.82963C49.4173 4.15056 50.0679 4.70763 50.5037 5.421C50.6927 5.7302 50.853 6.16816 50.9868 7.00389C51.1239 7.85984 51.2113 8.97152 51.3368 10.5937L53.5434 39.1062C53.6689 40.7284 53.7536 41.8403 53.7499 42.7071C53.7463 43.5535 53.6552 44.0109 53.5161 44.3455C53.1952 45.1174 52.6381 45.7679 51.9247 46.2038C51.6155 46.3927 51.1776 46.5531 50.3418 46.6869C49.4859 46.824 48.3742 46.9114 46.752 47.0369L24.914 48.7269C23.2918 48.8525 22.1799 48.9372 21.3131 48.9335C20.4667 48.9298 20.0093 48.8387 19.6747 48.6996C18.9028 48.3787 18.2522 47.8216 17.8164 47.1083C17.6274 46.7991 17.4671 46.3611 17.3333 45.5254C17.1962 44.6694 17.1088 43.5578 16.9833 41.9356L14.7767 13.4231C14.6512 11.8009 14.5665 10.689 14.5702 9.82217C14.5738 8.97581 14.6649 8.51838 14.804 8.1838C15.1249 7.41186 15.682 6.76133 16.3954 6.32545C16.7046 6.13653 17.1425 5.97616 17.9783 5.84235C18.8342 5.70531 19.9459 5.61791 21.5681 5.49237Z" fill="white" stroke="#131019" stroke-width="2"/>
+                        <path d="M31.0188 12.0956L31.2277 14.7969C31.6025 14.3332 32.0909 13.9331 32.6929 13.5967C33.2931 13.2362 34.0374 13.0217 34.9259 12.953C35.7423 12.8899 36.5227 12.9865 37.2672 13.243C38.0357 13.4976 38.723 13.9517 39.3291 14.6054C39.9574 15.2332 40.4832 16.0983 40.9067 17.2009C41.3301 18.3035 41.604 19.6592 41.7284 21.268C41.8175 22.4205 41.7985 23.5814 41.6715 24.7507C41.5685 25.9182 41.3002 26.9776 40.8665 27.929C40.4328 28.8805 39.806 29.6777 38.9861 30.3209C38.1884 30.9381 37.1532 31.2959 35.8806 31.3943C34.9681 31.4649 34.2385 31.4005 33.6917 31.2012C33.143 30.9779 32.7236 30.7084 32.4335 30.3927L33.1102 39.145L28.0238 40.8427L25.8323 12.4966L31.0188 12.0956ZM33.9095 28.3944C34.5338 28.3462 35.0463 28.1012 35.4469 27.6596C35.8457 27.194 36.1392 26.6157 36.3273 25.9248C36.5395 25.2321 36.662 24.4738 36.6949 23.6499C36.75 22.8002 36.746 21.9672 36.6829 21.1508C36.5808 19.8301 36.38 18.7949 36.0804 18.0451C35.8049 17.2934 35.4972 16.7495 35.1572 16.4135C34.8153 16.0534 34.4846 15.8374 34.165 15.7655C33.8694 15.6918 33.6376 15.6614 33.4695 15.6744C33.0373 15.7078 32.6292 15.8963 32.2451 16.2401C31.8592 16.5598 31.5934 17.0272 31.4477 17.6423L32.2246 27.6913C32.3595 27.8741 32.5665 28.0514 32.8455 28.2231C33.1226 28.3707 33.4773 28.4278 33.9095 28.3944Z" fill="#131019"/>
+                    </svg>
+                </span>
+                <span class="app-side-menu-label">Postiz</span>
+            </button>
+            <button type="button" class="app-side-menu-item" data-feature-view="vault" title="密码管理">
+                <span class="app-side-menu-icon" data-glass-icon="key"></span>
+                <span class="app-side-menu-label">密码管理</span>
+            </button>
+            <button type="button" class="app-side-menu-item" data-feature-view="bots" title="Bots 实例编排与 3D 沙盘">
+                <span class="app-side-menu-icon" data-glass-icon="bots"></span>
+                <span class="app-side-menu-label">Bots</span>
+            </button>
+        </aside>
+
+        <div class="app-shell-stage">
+            <!-- 主容器 -->
+            <div class="main-container">
+        <!-- 分组面板 -->
+        <div class="group-panel" id="groupPanel">
+            <div class="panel-header">
+                <span class="panel-title">分组</span>
+                <div style="display: flex; gap: 4px;">
+                    <button class="panel-action-btn" id="collapseGroupPanelBtn" onclick="toggleGroupPanelCollapse()" title="折叠分组栏">
+                        <span class="ng-slot ng-slot--sm" data-glass-icon="chevron-left"></span>
+                    </button>
+                    <button class="panel-action-btn" id="groupDescriptionVisibilityBtn" onclick="toggleGroupDescriptionVisibility()"
+                        title="显示分组描述" aria-label="切换分组描述展示" aria-pressed="false">
+                        <span class="ng-slot ng-slot--sm" data-glass-icon="document"></span>
+                    </button>
+                    <button class="panel-action-btn" onclick="showAddGroupModal()" title="添加分组">
+                        <span class="ng-slot ng-slot--sm" data-glass-icon="plus"></span>
+                    </button>
+                    <button type="button" class="mobile-panel-close-btn" onclick="closeMobilePanels()">收起</button>
+                </div>
+            </div>
+            <div class="group-list" id="groupList">
+                <!-- 分组列表将通过 JS 动态加载 -->
+            </div>
+        </div>
+
+        <!-- 邮箱账号面板 -->
+        <div class="account-panel" id="accountPanel">
+            <div class="account-panel-header">
+                <button class="panel-action-btn" id="expandGroupPanelBtn" onclick="toggleGroupPanelCollapse()" title="展开分组栏" style="display: none; flex-shrink: 0; margin-right: 8px;">
+                    <span class="ng-slot ng-slot--sm" data-glass-icon="chevron-right"></span>
+                </button>
+                <div class="account-panel-title" id="accountPanelTitle">
+                    <span class="group-color" id="currentGroupColor" style="background-color: #666"></span>
+                    <span class="current-group-title-wrap">
+                        <span id="currentGroupName">选择分组</span>
+                        <span class="group-id-badge current-group-id" id="currentGroupIdBadge" style="display: none;"></span>
+                    </span>
+                </div>
+
+                <div class="account-panel-header-actions">
+                    <button class="panel-action-btn" id="refreshAccountListBtn" onclick="refreshCurrentAccountList()" title="刷新邮箱列表">
+                        <span class="ng-slot ng-slot--sm" data-glass-icon="refresh"></span>
+                    </button>
+                    <button class="panel-action-btn panel-action-btn-accent" onclick="showGetRefreshTokenModal()" title="授权并保存 Outlook 账号">
+                        <span class="ng-slot ng-slot--sm" data-glass-icon="key"></span>
+                    </button>
+                    <button class="panel-action-btn panel-action-btn-primary" onclick="showAddAccountModal()" title="导入邮箱账号">
+                        <span class="ng-slot ng-slot--sm" data-glass-icon="plus-light"></span>
+                    </button>
+                    <button type="button" class="mobile-panel-close-btn" onclick="closeMobilePanels()">收起</button>
+                    <div class="navbar-dropdown account-more-dropdown">
+                        <button class="panel-action-btn account-more-btn dropdown-toggle" id="accountMoreBtn" title="更多操作" aria-haspopup="menu">
+                            <span class="ng-slot ng-slot--sm" data-glass-icon="more-h"></span>
+                        </button>
+                        <div class="navbar-dropdown-menu" role="menu">
+                            <button class="dropdown-item account-menu-item account-menu-item--selection" role="menuitem"
+                                    onclick="toggleAccountSelectionMode(); closeAccountMoreMenu()" title="批量选择" aria-pressed="false">
+                                <span class="account-menu-item-icon">
+                                    <span class="ng-slot ng-slot--sm" data-glass-icon="check-box"></span>
+                                </span>
+                                <span class="account-menu-item-label">批量选择</span>
+                                <span class="account-menu-item-check">
+                                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 8.5l3.5 3.5L13 5"></path>
+                                    </svg>
+                                </span>
+                            </button>
+                            <button class="dropdown-item account-menu-item account-menu-item--tags" role="menuitem"
+                                    onclick="showTagManagementModal(); closeAccountMoreMenu()" title="管理标签">
+                                <span class="account-menu-item-icon">
+                                    <span class="ng-slot ng-slot--sm" data-glass-icon="tag"></span>
+                                </span>
+                                <span class="account-menu-item-label">管理标签</span>
+                            </button>
+                            <button class="dropdown-item account-menu-item account-menu-item--minimal" role="menuitem"
+                                    onclick="toggleAccountMinimalMode(); closeAccountMoreMenu()" title="切换极简展示" aria-pressed="false">
+                                <span class="account-menu-item-icon">
+                                    <span class="ng-slot ng-slot--sm" data-glass-icon="layers"></span>
+                                </span>
+                                <span class="account-menu-item-label">切换极简展示</span>
+                                <span class="account-menu-item-check">
+                                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 8.5l3.5 3.5L13 5"></path>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="account-toolbar">
+                <div class="search-container">
+                    <textarea id="globalSearch" class="search-input" rows="1"
+                        placeholder="邮箱|别名|备注|标签"
+                        autocomplete="off" spellcheck="false"></textarea>
+                    <div class="search-scope-wrap" id="accountSearchScopeWrap">
+                        <select id="accountSearchScopeSelect" class="search-scope-select" aria-label="筛选范围"
+                            onchange="handleAccountSearchScopeChange(this.value)">
+                            <option value="all">所有分组</option>
+                            <option value="group" selected>当前分组</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- 临时邮箱渠道筛选 -->
+                <div id="tempEmailProviderFilter" class="toolbar-row" style="display: none;">
+                    <span class="toolbar-label">渠道</span>
+                    <div class="toolbar-chip-group">
+                        <button class="provider-filter-btn" data-provider="all"
+                            onclick="filterTempEmailByProvider('all')">
+                            全部
+                        </button>
+                        <button class="provider-filter-btn" data-provider="gptmail"
+                            onclick="filterTempEmailByProvider('gptmail')">
+                            GPTMail
+                        </button>
+                        <button class="provider-filter-btn" data-provider="duckmail"
+                            onclick="filterTempEmailByProvider('duckmail')">
+                            DuckMail
+                        </button>
+                        <button class="provider-filter-btn" data-provider="cloudflare"
+                            onclick="filterTempEmailByProvider('cloudflare')">
+                            Cloudflare
+                        </button>
+                    </div>
+                </div>
+                <div class="sort-control toolbar-row">
+                    <span class="toolbar-label">排序</span>
+                    <div class="toolbar-chip-group">
+                        <button class="sort-btn active" data-sort="sort_order" onclick="sortAccounts('sort_order')">
+                            排序值
+                        </button>
+                        <button class="sort-btn" data-sort="created_at" onclick="sortAccounts('created_at')">
+                            创建时间
+                        </button>
+                        <button class="sort-btn" data-sort="email" onclick="sortAccounts('email')">
+                            邮箱名
+                        </button>
+                        <button class="sort-btn" data-sort="manual" onclick="sortAccounts('manual')"
+                            title="长按邮箱名拖动排序，松开后自动保存">
+                            自定义
+                        </button>
+                    </div>
+                </div>
+                <div id="accountListOptionsRow" class="toolbar-row account-list-options-row">
+                    <div id="tagFilterContainer" class="account-tag-filter-slot">
+                        <!-- Tags checkboxes will be rendered here -->
+                    </div>
+                    <div id="accountPageSizeContainer" class="account-page-size-row">
+                        <select id="accountPageSizeSelect" class="account-page-size-select"
+                            onchange="handleAccountPageSizeChange(this.value)">
+                            <option value="100">每页 100</option>
+                            <option value="200" selected>每页 200</option>
+                            <option value="500">每页 500</option>
+                            <option value="1000">每页 1000</option>
+                            <option value="2000">每页 2000</option>
+                            <option value="5000">每页 5000</option>
+                            <option value="10000">每页 10000</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <p id="accountManualSortHelp" class="account-manual-sort-help" role="status" hidden>
+                长按邮箱名拖动排序，松开后自动保存。
+            </p>
+            <div class="account-list" id="accountList">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📁</div>
+                    <div class="empty-state-text">请从左侧选择一个分组</div>
+                </div>
+            </div>
+            <!-- 批量操作栏 -->
+            <div id="batchActionBar" class="batch-action-bar">
+                <div class="batch-action-bar__summary">
+                    <span id="selectedCount" class="batch-selection-count">已选 0 项</span>
+                </div>
+                <div class="batch-action-bar__controls">
+                    <div class="batch-action-group">
+                        <button class="batch-btn batch-btn-secondary" id="accountSelectAllBtn" onclick="toggleSelectAllAccounts()">全选</button>
+                        <button class="batch-btn batch-btn-secondary" onclick="clearAccountSelection()">清空</button>
+                    </div>
+                    <div class="batch-action-group batch-action-group--accent">
+                        <button class="batch-btn batch-btn-primary" id="batchRefreshTokensBtn" onclick="refreshSelectedAccounts()">刷新 Token</button>
+                        <button class="batch-btn batch-btn-accent" id="batchOutlookAutoAuthBtn" onclick="queueSelectedAccountsForOutlookAutoAuth()">加入自动授权</button>
+                        <button class="batch-btn batch-btn-accent" id="batchCopyEmailsBtn" onclick="copySelectedAccountsWithAliases()">复制邮箱+别名</button>
+                        <button class="batch-btn batch-btn-accent" id="batchExportAccountsBtn" onclick="exportSelectedAccounts()">导出</button>
+
+                        <!-- 转发和代理组 -->
+                        <span class="batch-btn-divider"></span>
+                        <button class="batch-btn batch-btn-info" id="batchProxyBtn" onclick="showBatchProxyModal()">代理</button>
+                        
+                        <!-- 分类和移动组 -->
+                        <span class="batch-btn-divider"></span>
+                        <button class="batch-btn batch-btn-neutral" id="batchMoveGroupBtn" onclick="showBatchMoveGroupModal()">移动</button>
+                        <button class="batch-btn batch-btn-neutral" id="batchAddTagBtn" onclick="showBatchTagModal('add')">标签+</button>
+                        <button class="batch-btn batch-btn-neutral" id="batchRemoveTagBtn" onclick="showBatchTagModal('remove')">标签-</button>
+                        
+                        <span class="batch-btn-divider"></span>
+                        <button class="batch-btn batch-btn-neutral" id="batchEnableAccountsBtn" onclick="updateStatusForSelectedAccounts('active')">启用账号</button>
+                        <button class="batch-btn batch-btn-neutral" id="batchDisableAccountsBtn" onclick="updateStatusForSelectedAccounts('inactive')">停用账号</button>
+                        <button class="batch-btn batch-btn-danger" id="batchDeleteAccountsBtn" onclick="deleteSelectedAccounts()">删除</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 内容区域 -->
+        <div class="content-area">
+            <div class="mobile-quickbar" id="mobileQuickbar">
+                <button class="mobile-quickbar-btn" id="mobileGroupBtn" type="button">
+                    <span class="mobile-quickbar-label">分组</span>
+                    <span class="mobile-quickbar-value" id="mobileCurrentGroup">未选择</span>
+                </button>
+                <button class="mobile-quickbar-btn" id="mobileAccountBtn" type="button">
+                    <span class="mobile-quickbar-label">邮箱</span>
+                    <span class="mobile-quickbar-value" id="mobileCurrentAccount">未选择</span>
+                </button>
+                <button class="mobile-quickbar-btn" id="mobileListBtn" type="button">
+                    <span class="mobile-quickbar-label">邮件</span>
+                    <span class="mobile-quickbar-value" id="mobileListButtonHint">当前列表</span>
+                </button>
+            </div>
+
+            <!-- 邮件列表面板 -->
+            <div class="email-list-panel" id="emailListPanel">
+                <div class="email-list-header">
+                    <div class="email-list-header-top">
+                        <div class="email-list-title-wrap">
+                            <div class="email-list-title-row">
+                                <h2 style="margin: 0;">邮件</h2>
+                                <span class="email-count" id="emailCount"></span>
+                            </div>
+                            <div class="email-list-header-meta">
+                                <span class="method-tag" id="methodTag" style="display:none;"></span>
+                                <span class="email-list-hint">按时间顺序查看邮件</span>
+                            </div>
+                        </div>
+                        <div class="email-list-header-actions">
+                            <button class="compose-mail-btn" id="composeGraphMailBtn" type="button" hidden
+                                onclick="openGraphSendMailModal()" title="以当前 Outlook 账号写邮件">
+                                写邮件
+                            </button>
+                            <button class="refresh-btn" type="button" onclick="refreshEmails()" title="获取邮件">
+                                <span class="ng-slot ng-slot--sm" data-glass-icon="refresh"></span>
+                            </button>
+                            <div class="folder-tabs" id="folderTabs" style="display: none;">
+                                <button class="folder-tab active" data-folder="all" onclick="switchFolder('all')" title="全部邮件" aria-label="全部邮件">
+                                    <span class="ng-slot ng-slot--xs" data-glass-icon="inbox"></span>
+                                    <span>全部邮件</span>
+                                </button>
+                                <button class="folder-tab" data-folder="inbox" onclick="switchFolder('inbox')" title="收件箱" aria-label="收件箱">
+                                    <span class="ng-slot ng-slot--xs" data-glass-icon="mail"></span>
+                                    <span>收件箱</span>
+                                </button>
+                                <button class="folder-tab" data-folder="junkemail" onclick="switchFolder('junkemail')" title="垃圾邮件" aria-label="垃圾邮件">
+                                    <span class="ng-slot ng-slot--xs" data-glass-icon="warning"></span>
+                                    <span>垃圾邮件</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="new-mail-notice" id="newMailNotice" role="status" hidden></div>
+                    <div class="mail-sync-status" id="mailSyncStatus" role="status" hidden></div>
+                </div>
+                <div class="email-list" id="emailList">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📬</div>
+                        <div class="empty-state-text">请从左侧选择一个邮箱账号</div>
+                        <button type="button" class="mobile-pick-account-btn" onclick="openMobilePanel('account')">选择 / 添加邮箱账号</button>
+                    </div>
+                </div>
+                <!-- Email Batch Action Bar -->
+                <div id="emailBatchActionBar" class="batch-action-bar">
+                    <div class="batch-action-bar__summary">
+                        <span id="emailSelectedCount" class="batch-selection-count">已选 0 项</span>
+                    </div>
+                    <div class="batch-action-bar__controls">
+                        <div class="batch-action-group">
+                            <button class="batch-btn batch-btn-secondary" id="emailSelectAllBtn" onclick="toggleSelectAllEmails()">全选</button>
+                            <button class="batch-btn batch-btn-secondary" onclick="clearEmailSelection()">清空选择</button>
+                        </div>
+                        <button class="batch-btn batch-btn-primary" id="batchMarkReadBtn" onclick="markSelectedEmailsAsRead()">
+                            设为已读
+                        </button>
+                        <button class="batch-btn batch-btn-danger" onclick="confirmBatchDeleteEmails()">
+                            删除
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 邮件详情面板 -->
+            <div class="email-detail-panel">
+                <div class="email-detail-toolbar" id="emailDetailToolbar" style="display:none;">
+                    <button class="back-btn email-detail-action-btn email-detail-action-btn--back" type="button"
+                        title="返回邮件列表" aria-label="返回邮件列表" onclick="showEmailList()">
+                        <span class="ng-slot ng-slot--xs" data-glass-icon="back"></span>
+                        <span class="email-detail-action-btn__text">返回</span>
+                    </button>
+                    <button class="toggle-list-btn" onclick="toggleEmailList()">
+                        <span id="toggleListText">隐藏列表</span>
+                    </button>
+                    <button class="fullscreen-btn email-detail-action-btn email-detail-action-btn--fullscreen" type="button"
+                        title="全屏查看" aria-label="全屏查看" onclick="openFullscreenEmail()">
+                        <span class="ng-slot ng-slot--xs" data-glass-icon="fullscreen"></span>
+                        <span class="email-detail-action-btn__text">全屏查看</span>
+                    </button>
+                    <button class="raw-email-btn email-detail-action-btn email-detail-action-btn--raw" type="button"
+                        title="显示邮件源" aria-label="显示邮件源" onclick="openRawEmailModal()">
+                        <span class="ng-slot ng-slot--xs" data-glass-icon="document"></span>
+                        <span class="email-detail-action-btn__text">显示邮件源</span>
+                    </button>
+                    <div class="email-detail-toolbar-toggles">
+                    <label class="email-trust-toggle" title="信任此邮件" aria-label="信任此邮件">
+                        <input type="checkbox" id="trustEmailCheckbox" onchange="toggleTrustMode(this)">
+                        <span class="ng-slot ng-slot--xs" data-glass-icon="shield"></span>
+                        <span style="user-select: none;">信任此邮件</span>
+                    </label>
+                    <label class="email-trust-toggle" title="不加载邮件中的远程图片" aria-label="不加载邮件中的远程图片">
+                        <input type="checkbox" id="blockRemoteImagesCheckbox" onchange="toggleRemoteImageBlocking(this)">
+                        <span class="ng-slot ng-slot--xs" data-glass-icon="eye"></span>
+                        <span style="user-select: none;">不加载远程图片</span>
+                    </label>
+                    </div>
+                    <button class="batch-btn email-detail-action-btn" id="markNotJunkBtn" type="button"
+                        title="把该邮件移回收件箱" aria-label="标为非垃圾邮件" onclick="markCurrentEmailNotJunk()" style="display: none; padding: 4px 8px; font-size: 12px;">
+                        <span class="ng-slot ng-slot--xs" data-glass-icon="mail"></span>
+                        <span class="email-detail-action-btn__text">非垃圾邮件</span>
+                    </button>
+                    <div class="email-detail-toolbar-spacer"></div>
+                    <button class="batch-btn danger email-detail-action-btn email-detail-action-btn--delete" type="button"
+                        title="删除邮件" aria-label="删除邮件" onclick="confirmDeleteCurrentEmail()" style="padding: 4px 8px; font-size: 12px;">
+                        <span class="ng-slot ng-slot--xs" data-glass-icon="trash"></span>
+                        <span class="email-detail-action-btn__text">删除</span>
+                    </button>
+                </div>
+                <div id="emailDetail">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📄</div>
+                        <div class="empty-state-text">选择一封邮件查看详情</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+            </div>
+
+            <!-- Postiz 原封不动展示容器 (gitroomhq/postiz-app) -->
+            <div class="postiz-page-container" id="postizPageContainer" hidden>
+                <iframe
+                    id="postizAppFrame"
+                    class="postiz-app-frame"
+                    data-src="/postiz"
+                    title="Postiz — Social Media Scheduling"
+                    loading="lazy"
+                ></iframe>
+            </div>
+
+            <!-- 密码管理独立页面容器 -->
+            <div class="vault-page-container" id="vaultPageContainer" hidden>
+                <iframe
+                    id="vaultAppFrame"
+                    class="vault-app-frame"
+                    data-src="/vault"
+                    title="密码管理"
+                    loading="lazy"
+                ></iframe>
+            </div>
+
+            <!-- Bots 多开编排与 3D 沙盘容器 -->
+            <div class="bots-page-container" id="botsPageContainer" hidden>
+                <iframe
+                    id="botsAppFrame"
+                    class="bots-app-frame"
+                    data-src="/bots"
+                    title="Bots 实例编排与 3D 沙盘"
+                    loading="lazy"
+                ></iframe>
+            </div>
+        </div>
+    </div>
+    <div class="mobile-panel-scrim" id="mobilePanelScrim"></div>

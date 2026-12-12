@@ -1,0 +1,6 @@
+{
+  "name": "Outlook 邮件管理",
+  "description": "Outlook 邮箱批量管理、OAuth2 Token 自动刷新、Graph API 邮件收发、临时邮箱与分享管理系统（源自 assast/outlookEmail）",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
